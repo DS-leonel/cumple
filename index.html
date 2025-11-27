@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Karen ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #6b46c1;
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #805ad5;
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .bouquet-container {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+            perspective: 1000px;
+        }
+
+        .bouquet {
+            position: relative;
+            width: 450px;
+            height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wrapper {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 280px solid #d4b5a0;
+            z-index: 3;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.2));
+        }
+
+        .wrapper::before {
+            content: '';
+            position: absolute;
+            top: -280px;
+            left: -140px;
+            width: 0;
+            height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 280px solid #c9a88a;
+            opacity: 0.3;
+        }
+
+        .wrapper::after {
+            content: '';
+            position: absolute;
+            top: -270px;
+            left: -130px;
+            width: 260px;
+            height: 260px;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 15px,
+                rgba(255,255,255,0.05) 15px,
+                rgba(255,255,255,0.05) 30px
+            );
+            clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
+            pointer-events: none;
+        }
+
+        .stems-bundle {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 80px;
+            background: linear-gradient(to bottom, rgba(77, 124, 44, 0) 0%, #4a7c2c 30%, #2d5016 100%);
+            border-radius: 0 0 8px 8px;
+            z-index: 2;
+            box-shadow: inset -2px 0 6px rgba(0,0,0,0.3);
+        }
+
+        .paper-left, .paper-right {
+            display: none;
+        }
+
+        .paper-texture {
+            display: none;
+        }
+
+        .tulip {
+            position: absolute;
+            animation: grow 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+            opacity: 0;
+            transform-origin: bottom center;
+            filter: drop-shadow(0 8px 15px rgba(147, 51, 234, 0.3));
+        }
+
+        @keyframes grow {
+            0% {
+                opacity: 0;
+                transform: translateY(150px) scale(0) rotate(var(--rotate));
+            }
+            60% {
+                transform: translateY(-10px) scale(1.05) rotate(var(--rotate));
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(var(--rotate));
+            }
+        }
+
+        .tulip:nth-child(2) { left: 205px; bottom: 290px; --rotate: 0deg; animation-delay: 0.1s; z-index: 10; }
+        .tulip:nth-child(3) { left: 165px; bottom: 285px; --rotate: -18deg; animation-delay: 0.2s; z-index: 9; }
+        .tulip:nth-child(4) { left: 245px; bottom: 285px; --rotate: 18deg; animation-delay: 0.2s; z-index: 9; }
+        .tulip:nth-child(5) { left: 125px; bottom: 275px; --rotate: -30deg; animation-delay: 0.3s; z-index: 8; }
+        .tulip:nth-child(6) { left: 285px; bottom: 275px; --rotate: 30deg; animation-delay: 0.3s; z-index: 8; }
+        .tulip:nth-child(7) { left: 185px; bottom: 295px; --rotate: -8deg; animation-delay: 0.4s; z-index: 11; }
+        .tulip:nth-child(8) { left: 225px; bottom: 295px; --rotate: 8deg; animation-delay: 0.4s; z-index: 11; }
+        .tulip:nth-child(9) { left: 90px; bottom: 260px; --rotate: -40deg; animation-delay: 0.5s; z-index: 7; }
+        .tulip:nth-child(10) { left: 320px; bottom: 260px; --rotate: 40deg; animation-delay: 0.5s; z-index: 7; }
+        .tulip:nth-child(11) { left: 145px; bottom: 288px; --rotate: -15deg; animation-delay: 0.6s; z-index: 10; }
+        .tulip:nth-child(12) { left: 265px; bottom: 288px; --rotate: 15deg; animation-delay: 0.6s; z-index: 10; }
+        .tulip:nth-child(13) { left: 60px; bottom: 245px; --rotate: -48deg; animation-delay: 0.7s; z-index: 6; }
+        .tulip:nth-child(14) { left: 350px; bottom: 245px; --rotate: 48deg; animation-delay: 0.7s; z-index: 6; }
+
+        .stem {
+            display: none;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 28px;
+            height: 45px;
+            background: linear-gradient(135deg, #5d9e3a 0%, #4a7c2c 50%, #2d5016 100%);
+            border-radius: 50% 0;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3), inset 2px 2px 4px rgba(0,0,0,0.2);
+            animation: leafSway 3s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .leaf:nth-child(1) {
+            bottom: -80px;
+            left: -35px;
+            transform: rotate(-45deg);
+            animation-delay: 0.5s;
+        }
+
+        .leaf:nth-child(2) {
+            bottom: -60px;
+            right: -35px;
+            transform: rotate(45deg) scaleX(-1);
+            animation-delay: 0.7s;
+        }
+
+        @keyframes leafSway {
+            0%, 100% { transform: rotate(-35deg); }
+            50% { transform: rotate(-40deg); }
+        }
+
+        .flower {
+            width: 50px;
+            height: 65px;
+            position: relative;
+            animation: flowerSway 5s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+
+        @keyframes flowerSway {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(3deg) scale(1.02); }
+            30% { transform: rotate(-2deg) scale(1); }
+            45% { transform: rotate(2deg) scale(1.01); }
+            60% { transform: rotate(-3deg) scale(1); }
+            75% { transform: rotate(1deg) scale(1.01); }
+        }
+
+        .petal {
+            position: absolute;
+            width: 35px;
+            height: 52px;
+            background: linear-gradient(145deg, #d8b4fe 0%, #a855f7 25%, #7c3aed 60%, #6b21a8 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 
+                0 5px 20px rgba(147, 51, 234, 0.6),
+                inset -3px -3px 12px rgba(0,0,0,0.3),
+                inset 3px 3px 8px rgba(255,255,255,0.2);
+            animation: petalGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes petalGlow {
+            0%, 100% { 
+                box-shadow: 
+                    0 5px 20px rgba(147, 51, 234, 0.6),
+                    inset -3px -3px 12px rgba(0,0,0,0.3),
+                    inset 3px 3px 8px rgba(255,255,255,0.2);
+            }
+            50% { 
+                box-shadow: 
+                    0 8px 25px rgba(147, 51, 234, 0.8),
+                    inset -3px -3px 12px rgba(0,0,0,0.3),
+                    inset 3px 3px 8px rgba(255,255,255,0.3);
+            }
+        }
+
+        .petal:nth-child(1) {
+            left: 7.5px;
+            top: 0;
+            transform: rotate(0deg);
+            z-index: 6;
+        }
+
+        .petal:nth-child(2) {
+            left: -5px;
+            top: 10px;
+            transform: rotate(-30deg);
+            z-index: 4;
+        }
+
+        .petal:nth-child(3) {
+            left: 20px;
+            top: 10px;
+            transform: rotate(30deg);
+            z-index: 4;
+        }
+
+        .petal:nth-child(4) {
+            left: -12px;
+            top: 22px;
+            transform: rotate(-55deg);
+            z-index: 2;
+        }
+
+        .petal:nth-child(5) {
+            left: 27px;
+            top: 22px;
+            transform: rotate(55deg);
+            z-index: 2;
+        }
+
+        .petal:nth-child(6) {
+            left: -8px;
+            top: 35px;
+            transform: rotate(-75deg);
+            z-index: 1;
+        }
+
+        .petal:nth-child(7) {
+            left: 23px;
+            top: 35px;
+            transform: rotate(75deg);
+            z-index: 1;
+        }
+
+        .center {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, #3d2412 0%, #2d1810 50%, #1a0d08 100%);
+            border-radius: 50%;
+            top: 35px;
+            left: 17px;
+            z-index: 7;
+            box-shadow: 
+                0 3px 6px rgba(0,0,0,0.5),
+                inset 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .center::before {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2), transparent);
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+        }
+
+        .stamen {
+            position: absolute;
+            width: 3px;
+            height: 8px;
+            background: linear-gradient(to bottom, #f59e0b, #d97706);
+            border-radius: 50% 50% 0 0;
+            top: 28px;
+            z-index: 8;
+            animation: stamenMove 2s ease-in-out infinite;
+        }
+
+        @keyframes stamenMove {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        .stamen:nth-child(8) { left: 15px; animation-delay: 0s; }
+        .stamen:nth-child(9) { left: 19px; animation-delay: 0.2s; }
+        .stamen:nth-child(10) { left: 23px; animation-delay: 0.4s; }
+        .stamen:nth-child(11) { left: 27px; animation-delay: 0.6s; }
+        .stamen:nth-child(12) { left: 31px; animation-delay: 0.8s; }
+
+        .ribbon {
+            position: absolute;
+            bottom: 150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140px;
+            height: 100px;
+            z-index: 20;
+        }
+
+        .ribbon-bow {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 50px;
+            z-index: 21;
+        }
+
+        .bow-loop-left, .bow-loop-right {
+            position: absolute;
+            width: 35px;
+            height: 40px;
+            background: linear-gradient(145deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 
+                0 4px 12px rgba(217, 119, 6, 0.5),
+                inset -2px -2px 8px rgba(0,0,0,0.3),
+                inset 2px 2px 6px rgba(255,255,255,0.3);
+            animation: bowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes bowPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .bow-loop-left {
+            left: 0;
+            transform: rotate(-25deg);
+            transform-origin: center right;
+        }
+
+        .bow-loop-right {
+            right: 0;
+            transform: rotate(25deg);
+            transform-origin: center left;
+        }
+
+        .bow-center {
+            position: absolute;
+            width: 20px;
+            height: 25px;
+            background: linear-gradient(to bottom, #f59e0b 0%, #d97706 50%, #b45309 100%);
+            border-radius: 3px;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 
+                0 4px 10px rgba(0,0,0,0.4),
+                inset 0 2px 4px rgba(255,255,255,0.3);
+            z-index: 22;
+        }
+
+        .bow-center::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #fbbf24, #f59e0b);
+            border-radius: 50%;
+            top: 8px;
+            left: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .ribbon-tail-left, .ribbon-tail-right {
+            position: absolute;
+            width: 25px;
+            height: 55px;
+            background: linear-gradient(145deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+            clip-path: polygon(0 0, 100% 0, 70% 100%, 30% 100%);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.5);
+        }
+
+        .ribbon-tail-left {
+            bottom: -30px;
+            left: 15px;
+            transform: rotate(-15deg);
+            animation: ribbonTailWave 3s ease-in-out infinite;
+        }
+
+        .ribbon-tail-right {
+            bottom: -30px;
+            right: 15px;
+            transform: rotate(15deg);
+            animation: ribbonTailWave 3s ease-in-out infinite 0.3s;
+        }
+
+        @keyframes ribbonTailWave {
+            0%, 100% { transform: rotate(-15deg) translateY(0); }
+            50% { transform: rotate(-12deg) translateY(-3px); }
+        }
+
+        .letter {
+            background: linear-gradient(to bottom, #faf5ff, #f3e8ff);
+            padding: 40px;
+            border-radius: 15px;
+            border-left: 5px solid #9333ea;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+            line-height: 1.8;
+            color: #2d3748;
+        }
+
+        .letter p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .signature {
+            text-align: right;
+            font-style: italic;
+            color: #6b46c1;
+            font-size: 1.3em;
+            margin-top: 30px;
+            font-weight: bold;
+        }
+
+        .hearts {
+            text-align: center;
+            font-size: 2em;
+            margin: 30px 0;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleAnim 1s ease-out forwards;
+        }
+
+        @keyframes sparkleAnim {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 2em;
+            }
+            .subtitle {
+                font-size: 1.2em;
+            }
+            .bouquet {
+                transform: scale(0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>¡Feliz Cumpleaños Karen! 🎉</h1>
+        <p class="subtitle">Hoy cumples 18 años ✨</p>
+        
+        <div class="bouquet-container">
+            <div class="bouquet">
+                <div class="wrapper">
+                    <div class="paper-left">
+                        <div class="paper-texture"></div>
+                    </div>
+                    <div class="paper-right">
+                        <div class="paper-texture"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf"></div>
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="tulip">
+                    <div class="stem">
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                    <div class="flower">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="center"></div>
+                    </div>
+                </div>
+                <div class="ribbon">
+                    <div class="ribbon-left"></div>
+                    <div class="ribbon-right"></div>
+                    <div class="ribbon-knot"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hearts">💜 💜 💜</div>
+
+        <div class="letter">
+            <p>Querida mamashota mía,</p>
+            
+            <p>Hoy es un día muy especial, cumples 18 años y quería dedicarte estas palabras desde el corazón. Sé que últimamente hemos pasado por momentos difíciles, que no todo ha sido como esperábamos, pero eso no cambia lo que siento por ti.</p>
+            
+            <p>En este día tan importante para ti, quiero que sepas que más allá de cualquier dificultad, de cualquier malentendido o momento complicado, mi deseo más sincero es que hayas pasado un día hermoso, lleno de alegría, rodeada de las personas que te quieren y celebrando esta nueva etapa de tu vida.</p>
+            
+            <p>Estos tulipanes morados son para ti, porque sé cuánto te gustan. Cada uno representa un deseo de felicidad, de amor y de cosas bonitas para tu futuro. Aunque las cosas entre nosotros no estén en su mejor momento, quiero que sepas algo muy importante:</p>
+            
+            <p><strong>Aún te amo.</strong></p>
+            
+            <p>Sea como sea, pase lo que pase, mis sentimientos por ti siguen ahí. Y hoy, en tu cumpleaños, quiero que lo sepas y que lo sientas. Mereces ser feliz, mereces sonreír, y mereces que este nuevo año de vida que comienzas esté lleno de cosas maravillosas.</p>
+            
+            <p>Felices 18, Karen. Que este sea el inicio de una etapa increíble en tu vida.</p>
+            
+            <div class="signature">Con todo mi amor,<br>Leonel 💜<br><span style="font-size: 0.9em; opacity: 0.9;">Tu bebé</span></div>
+        </div>
+
+        <div class="hearts">💜</div>
+    </div>
+
+    <script>
+        // Crear efecto de estrellas brillantes
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.9) {
+                createSparkle(e.pageX, e.pageY);
+            }
+        });
+
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        }
+
+        // Crear estrellas automáticas aleatorias
+        setInterval(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            createSparkle(x, y);
+        }, 300);
+    </script>
+</body>
+</html>
